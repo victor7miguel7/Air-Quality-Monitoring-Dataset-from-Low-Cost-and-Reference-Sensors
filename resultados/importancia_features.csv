@@ -1,0 +1,8 @@
+,feature_importances_,permutacao_MAE
+pm1,0.4665,4.5227
+pm2_5,0.2909,2.351
+pm4,0.1563,0.5875
+pm10,0.0711,0.1771
+umidade,0.0063,0.106
+co2,0.0053,0.1048
+temperatura,0.0037,0.0782

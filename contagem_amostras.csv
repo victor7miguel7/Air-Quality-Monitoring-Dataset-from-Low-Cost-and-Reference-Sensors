@@ -1,0 +1,8 @@
+etapa,n_linhas,detalhe
+"Dados brutos MMQAR (linhas do CSV, julho + set/out)",524004,
+Dados brutos MMQAR (leituras = 1 por group),65540,35035 julho + 30505 set/out
+"Após filtro de datas (julho e outubro, UTC)",51790,julho 28552 | outubro 23238; fora: 13750
+Após agregação por minuto,51784,6 minutos tinham mais de 1 leitura
+Após junção com o IQAir (minutos em comum),51638,146 minutos do MMQAR sem IQAir; 1 minuto(s) duplicado(s) no IQAir agrupado(s)
+Após remover faltantes (dropna),51543,95 minutos com variável faltante
+Após as regras de limpeza,51543,"pm1: 0, pm2_5: 0, pm4: 0, pm10: 0, umidade: 0, temperatura: 0, co2: 0; PM fora de ordem: 0 | removidos: 0"

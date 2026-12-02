@@ -1,0 +1,61 @@
+===== INICIO (2026-12-02 12:34:04) =====
+modelo do aparelho : Raspberry Pi 3 Model B Rev 1.2
+memoria            :
+total        used        free      shared  buff/cache   available
+Mem:          910Mi       319Mi       143Mi       1.0Mi       447Mi       530Mi
+Swap:          99Mi       0.0Ki        99Mi
+sistema            : PRETTY_NAME="Debian GNU/Linux 10 (buster)" | NAME="Debian GNU/Linux"
+nucleos (nproc)    : 1
+governor           : ondemand
+clock da CPU       : frequency(48)=1199998000
+temperatura        : temp=59.1'C
+get_throttled      : throttled=0x0
+threads (env)      : OMP_NUM_THREADS=1
+python             : 3.7.3 (default, Jan 22 2021, 20:04:44)  [GCC 8.3.0]
+numpy              : 1.21.6
+sklearn            : 1.0.2
+xgboost            : 1.6.2
+lightgbm           : 4.6.0
+joblib             : 1.0.1
+psutil             : 5.5.1
+processos em segundo plano (top 3 por CPU):
+%CPU %MEM COMMAND
+80.7 11.7 python3
+ 2.9  0.0 python3 <defunct>
+ 1.6  7.0 Xorg
+ 
+
+versoes no PC (devem ser iguais as daqui):
+python 3.11.9
+numpy 1.26.3
+scikit-learn 1.5.1
+xgboost 1.6.2
+lightgbm 4.6.0
+joblib 1.4.2
+
+===== FIM (confira se get_throttled e 0x0) (2026-12-02 12:44:35) =====
+modelo do aparelho : Raspberry Pi 3 Model B Rev 1.2
+memoria            :
+total        used        free      shared  buff/cache   available
+Mem:          910Mi       365Mi       125Mi       1.0Mi       419Mi       484Mi
+Swap:          99Mi       2.0Mi        97Mi
+sistema            : PRETTY_NAME="Debian GNU/Linux 10 (buster)" | NAME="Debian GNU/Linux"
+nucleos (nproc)    : 1
+governor           : ondemand
+clock da CPU       : frequency(48)=1200000000
+temperatura        : temp=67.1'C
+get_throttled      : throttled=0x0
+threads (env)      : OMP_NUM_THREADS=1
+python             : 3.7.3 (default, Jan 22 2021, 20:04:44)  [GCC 8.3.0]
+numpy              : 1.21.6
+sklearn            : 1.0.2
+xgboost            : 1.6.2
+lightgbm           : 4.6.0
+joblib             : 1.0.1
+psutil             : 5.5.1
+processos em segundo plano (top 3 por CPU):
+%CPU %MEM COMMAND
+ 1.2  7.0 Xorg
+ 1.2  0.0 kworker/1:1-events
+ 1.1 11.7 python3
+ 
