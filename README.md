@@ -1,4 +1,4 @@
-# Detecção de Poluição Ambiental Baseada em Aprendizado de Máquina Utilizando Sensores de Baixo Custo — Data and code
+# Machine Learning-Based Environmental Pollution Detection Using Low-Cost Sensors  — Data and code
 
 Co-located measurements of a low-cost particulate-matter monitoring station (**MMQAR**) and an **IQAir AirVisual Outdoor** station in Recife, Brazil (July and October 2025), together with the code used to build the dataset, train and validate the AQI-estimation models, and benchmark them on a Raspberry Pi 3 Model B.
 · Dataset DOI: *[]*
