@@ -1,7 +1,7 @@
+[![DOI](https://zenodo.org/badge/github/1143318778.svg)](https://doi.org/10.5281/zenodo.24764020)
 # Machine Learning-Based Environmental Pollution Detection Using Low-Cost Sensors  — Data and code
 
 Co-located measurements of a low-cost particulate-matter monitoring station (**MMQAR**) and an **IQAir AirVisual Outdoor** station in Recife, Brazil (July and October 2025), together with the code used to build the dataset, train and validate the AQI-estimation models, and benchmark them on a Raspberry Pi 3 Model B.
-· Dataset DOI: *[]*
 
 ---
 
