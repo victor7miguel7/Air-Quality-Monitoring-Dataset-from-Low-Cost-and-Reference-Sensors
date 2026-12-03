@@ -1,5 +1,5 @@
 [![DOI](https://zenodo.org/badge/github/1143318778.svg)](https://doi.org/10.5281/zenodo.24764020)
-# Machine Learning-Based Environmental Pollution Detection Using Low-Cost Sensors  — Data and code
+# Machine Learning Calibration of Low-Cost Sensors for Urban Air Quality Monitoring in a Data-Scarce Tropical City  — Data and code
 
 Co-located measurements of a low-cost particulate-matter monitoring station (**MMQAR**) and an **IQAir AirVisual Outdoor** station in Recife, Brazil (July and October 2025), together with the code used to build the dataset, train and validate the AQI-estimation models, and benchmark them on a Raspberry Pi 3 Model B.
 
@@ -16,7 +16,7 @@ Projeto-TCC/
 ├── Dados_Sensor MMQAR_IFPE_F21_Externo.csv                    raw MMQAR, Sep 22 - Oct 23, 2025 (corrected export)
 ├── dataset_limpo.csv                                          final dataset used in all experiments
 ├── contagem_amostras.csv                                      number of rows after each processing step
-├── etapa4_1_limpeza.ipynb                                     builds dataset_limpo.csv and contagem_amostras.csv
+├── etapa1_4_limpeza.ipynb                                     builds dataset_limpo.csv and contagem_amostras.csv
 ├── etapa3_precisao.ipynb                                      accuracy experiments (scenarios A-D), ablation, plots; exports para_raspberry/
 ├── resultados/                                                outputs of etapa3_precisao.ipynb
 ├── para_raspberry/                                            files exported for the Raspberry Pi benchmark (see section 6)
@@ -36,7 +36,7 @@ Note: `para_raspberry/` at the root is the output of `etapa3_precisao.ipynb` (se
 - **All timestamps are in UTC.** Recife local time is UTC−3.
 - MMQAR files provided here are the **corrected exports**: values are already in physical units (µg/m³, %, °C, ppm) and timestamps are in UTC.
 - IQAir exports are in UTC (column `Datetime_start(UTC)`, format `MM/DD/YYYY HH:MM`), one row per minute.
-- A *reading* is one MMQAR message (all variables of the same message share the same `group`). The MMQAR sampling interval is about 62 s; IQAir records one value per minute.
+- A *reading* is one MMQAR message (all variables of the same message share the same `group`). The MMQAR sampling interval is about 60 s; IQAir records one value per minute.
 - **AQI definition.** `AQI US` is the value exported by the IQAir station (it was **not** computed by the authors). It corresponds to the 1-minute PM2.5 concentration converted with the 2024 EPA breakpoint table (concentration truncated to 1 decimal, AQI rounded to an integer), **without NowCast**. This is an adaptation of the official definition, which uses a 24-hour average.
 
 | PM2.5 (µg/m³) | AQI |
@@ -83,10 +83,10 @@ Model features: `pm1, pm2_5, pm4, pm10, co2, umidade, temperatura` (7 features).
 |---|---|
 | `Dados MMQAR_sensirion_externo-F21_IFPE -2025-08-0513_4413_44_22.csv` | MMQAR, 2025-07-05 00:01 to 2025-08-05 16:43 (UTC). 35,035 readings. |
 | `Dados_Sensor MMQAR_IFPE_F21_Externo.csv` | MMQAR, 2025-09-22 00:00 to 2025-10-23 19:28 (UTC). 30,505 readings. **There is no MMQAR data between 2025-09-27 (09:25) and 2025-10-05.** |
-| `Dados IQAIR_Julho_25.csv` | IQAir, 2025-07-01 00:00 to 2025-07-31 23:59 (local time; 03:00 UTC to 02:59 UTC of the next month). |
-| `Dados IQAIR_outubro.csv` | IQAir, October 2025. |
+| `Dados IQAIR_Julho_25.csv` | IQAir, 2025-07-01 03:00 to 2025-08-01 02:59 (UTC, column `Datetime_start(UTC)`). |
+| `Dados IQAIR_outubro.csv` | IQAir, 2025-10-01 03:00 to 2025-11-01 02:59 (UTC, column `Datetime_start(UTC)`). |
 
-**MMQAR raw format.** Long format: one row per variable per message. Relevant columns: `variable` (`pm1`, `pm2_5`, `pm4`, `pm10`, `co2`, `umidade`, `temperatura`), `value`, `group` (message identifier shared by all variables of a reading) and `time` (UTC, ISO 8601). The September/October file has each line wrapped in quotes with doubled inner quotes; `etapa4_1_limpeza.ipynb` contains the parser used to read it. Some rows (variable `location`) carry the station coordinates. [Authors: confirm that publishing them is acceptable.]
+**MMQAR raw format.** Long format: one row per variable per message. Relevant columns: `variable` (`pm1`, `pm2_5`, `pm4`, `pm10`, `co2`, `umidade`, `temperatura`), `value`, `group` (message identifier shared by all variables of a reading) and `time` (UTC, ISO 8601). The September/October file has each line wrapped in quotes with doubled inner quotes; `etapa1_4_limpeza.ipynb` contains the parser used to read it. Some rows (variable `location`) carry the station coordinates, stored as `[longitude, latitude]`. The station is located at approximately 8.058551° S, 34.951200° W (latitude −8.058551, longitude −34.951200; Recife, Brazil).
 
 **IQAir raw format.** One row per minute with, among others: `Datetime_start(UTC)`, `AQI US`, `PM2.5 (ug/m3)`, `PM10 (ug/m3)`, `PM1 (ug/m3)`, `CO2 (ppm)`, `Temperature (Celsius)`, `Humidity (%)`. The CO, O3 and NO2 columns are empty. The July file contains one duplicated minute (averaged during processing).
 
@@ -94,13 +94,13 @@ Model features: `pm1, pm2_5, pm4, pm10, co2, umidade, temperatura` (7 features).
 
 ## 5. Processing and sample counts
 
-Run `etapa4_1_limpeza.ipynb` (reads the four raw files; writes `dataset_limpo.csv` and `contagem_amostras.csv`).
+Run `etapa1_4_limpeza.ipynb` (reads the four raw files; writes `dataset_limpo.csv` and `contagem_amostras.csv`).
 
 1. Each MMQAR reading (one `group`) becomes one row with the 7 variables.
 2. **Date filter:** readings are kept only if they fall in July or October 2025 (UTC). This removes 2025-08-01 to 2025-08-05 and 2025-09-22 to 2025-09-27.
 3. **Aggregation:** readings are averaged per minute.
 4. **Join** with IQAir by minute (inner join); rows with any missing value are dropped.
-5. **Cleaning rules:** PM1–PM10 in [0, 1000] µg/m³ (SPS30 limit), humidity in [0, 100] %, temperature in [15, 45] °C, CO2 in [0, 5000] ppm [confirm], and PM1 ≤ PM2.5 ≤ PM4 ≤ PM10. No row was removed by these rules.
+5. **Cleaning rules:** PM1–PM10 in [0, 1000] µg/m³ (SPS30 limit), humidity in [0, 100] %, temperature in [15, 45] °C, CO2 in [0, 5000] ppm, and PM1 ≤ PM2.5 ≤ PM4 ≤ PM10. No row was removed by these rules.
 
 | Step | Rows |
 |---|---|
@@ -175,7 +175,7 @@ Each model runs in a separate process, single thread (`OMP_NUM_THREADS=1`).
 
 | | Computer (accuracy experiments) | Raspberry Pi (benchmark) |
 |---|---|---|
-| Device | [] | Raspberry Pi 3 Model B Rev 1.2, ~1 GB RAM, Debian 10 (buster) |
+| Device | Intel Core i5-10210U @ 1.60 GHz, 12 GB DDR4 RAM, Windows 11 | Raspberry Pi 3 Model B Rev 1.2, ~1 GB RAM, Debian 10 (buster) |
 | Python | 3.11.9 | 3.7.3 |
 | NumPy | 1.26.3 | 1.21.6 |
 | scikit-learn | 1.5.1 | 1.0.2 |
